@@ -20,6 +20,9 @@ QUIET_LIMIT = 120  # seconds without a word from Neanes
 @contextlib.contextmanager
 def mac_fonts(fonts):
     """Lend the fonts to every program until the scores are printed."""
+    if not fonts:
+        yield {}
+        return
     foundation = ctypes.CDLL("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation")
     text = ctypes.CDLL("/System/Library/Frameworks/CoreText.framework/CoreText")
     make_url = foundation.CFURLCreateFromFileSystemRepresentation
