@@ -52,5 +52,9 @@ neanes_pdf(
   until it is done, so batches with `fonts` are printed one at a time.
 - Neanes runs outside Bazel's sandbox, because it needs the screen.
 
+## License
+
+[MIT](LICENSE). Neanes itself is downloaded, not included, and has the GPL.
+
 `examples/fonts` has GFS Solomos, by the Greek Font Society, under the
 [Open Font License](examples/fonts/OFL.txt).
