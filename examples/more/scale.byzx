@@ -1,0 +1,107 @@
+{
+ "version": "1.1",
+ "pageSetup": {
+  "pageSize": "Letter",
+  "pageSizeUnit": "in",
+  "pageWidth": 816,
+  "pageHeight": 1056,
+  "topMargin": 72,
+  "bottomMargin": 72,
+  "leftMargin": 72,
+  "rightMargin": 72,
+  "lineHeight": 86,
+  "lyricsVerticalOffset": 0,
+  "lyricsDefaultFontFamily": "GFS DidotClassic",
+  "lyricsDefaultFontSize": 17,
+  "lyricsMinimumSpacing": 4.8,
+  "lyricsMelismaCutoffWidth": 6.7,
+  "neumeDefaultFontFamily": "Neanes",
+  "neumeDefaultFontSize": 26.67,
+  "neumeDefaultColor": "#000000",
+  "neumeDefaultSpacing": 0,
+  "neumeDefaultStrokeWidth": 0,
+  "noFthoraRestrictions": true
+ },
+ "staff": {
+  "elements": [
+   {
+    "id": 1,
+    "elementType": "TextBox",
+    "paragraphStyleId": "title",
+    "content": "ΚΛΙΜΑΞ",
+    "fontFamily": "GFS Solomos",
+    "height": 34
+   },
+   {
+    "id": 2,
+    "elementType": "RichTextBox",
+    "modeChange": true,
+    "content": "<p style=\"text-align:center;\"><span style=\"font-family:GFS Solomos;font-size:20px;\">Ηχος πλ. δ΄ Νη</span></p>",
+    "modeChangePhysicalNote": "Ni",
+    "modeChangeScale": "Diatonic",
+    "height": 20,
+    "marginBottom": 12
+   },
+   {
+    "id": 3,
+    "elementType": "Note",
+    "quantitativeNeume": "Ison",
+    "lyrics": "Νη"
+   },
+   {
+    "id": 4,
+    "elementType": "Note",
+    "quantitativeNeume": "Oligon",
+    "lyrics": "Πα"
+   },
+   {
+    "id": 5,
+    "elementType": "Note",
+    "quantitativeNeume": "Oligon",
+    "lyrics": "Βου"
+   },
+   {
+    "id": 6,
+    "elementType": "Note",
+    "quantitativeNeume": "Oligon",
+    "lyrics": "Γα"
+   },
+   {
+    "id": 7,
+    "elementType": "Note",
+    "quantitativeNeume": "Oligon",
+    "lyrics": "Δι"
+   },
+   {
+    "id": 8,
+    "elementType": "Note",
+    "quantitativeNeume": "Apostrophos",
+    "lyrics": "Γα"
+   },
+   {
+    "id": 9,
+    "elementType": "Note",
+    "quantitativeNeume": "Apostrophos",
+    "lyrics": "Βου"
+   },
+   {
+    "id": 10,
+    "elementType": "Note",
+    "quantitativeNeume": "Apostrophos",
+    "lyrics": "Πα"
+   },
+   {
+    "id": 11,
+    "elementType": "Note",
+    "quantitativeNeume": "Apostrophos",
+    "lyrics": "Νη"
+   },
+   {
+    "id": 12,
+    "elementType": "Martyria",
+    "auto": true,
+    "note": "Ni"
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+load("@rules_python//python:defs.bzl", "py_test")
+
+py_test(
+    name = "pdf_test",
+    srcs = ["pdf_test.py"],
+    args = ["$(rootpaths //examples:scale)", "$(rootpaths //examples:batches)"],
+    legacy_create_init = 0,
+    data = ["//examples:batches", "//examples:scale"],
+)

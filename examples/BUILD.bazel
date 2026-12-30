@@ -1,0 +1,17 @@
+load("//neanes:defs.bzl", "neanes_pdf")
+
+package(default_visibility = ["//tests:__pkg__"])
+
+neanes_pdf(
+    name = "scale",
+    srcs = ["scale.byzx"],
+    fonts = ["fonts/GFSSolomos.otf"],
+)
+
+# Every score here and in the folders below.
+neanes_pdf(
+    name = "batches",
+    srcs = glob(["more/**/*.byzx"]),
+    batches = 2,
+    fonts = ["fonts/GFSSolomos.otf"],
+)
