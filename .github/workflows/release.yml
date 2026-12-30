@@ -1,0 +1,44 @@
+name: Release
+
+# A version tag makes a release with its own source archive. GitHub can change the archives that it
+# makes itself, and then their checksums are wrong. An uploaded file stays the same, so the Bazel
+# Central Registry accepts its address.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: A tag that has no release yet
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+      - name: Check that MODULE.bazel has the same version
+        run: grep -qF "module(name = \"rules_neanes\", version = \"${TAG#v}\")" MODULE.bazel
+      - name: Make the source archive
+        run: |
+          name="rules_neanes-${TAG#v}"
+          git archive --format=tar --prefix="$name/" HEAD | gzip -n > "rules_neanes-$TAG.tar.gz"
+          hash=$(openssl dgst -sha256 -binary "rules_neanes-$TAG.tar.gz" | base64)
+          cat > source.json <<EOF
+          {
+              "url": "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/rules_neanes-$TAG.tar.gz",
+              "integrity": "sha256-$hash",
+              "strip_prefix": "$name"
+          }
+          EOF
+          cat source.json
+      - name: Release
+        run: gh release create "$TAG" "rules_neanes-$TAG.tar.gz" source.json --verify-tag --title "$TAG" --generate-notes

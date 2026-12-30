@@ -52,6 +52,12 @@ neanes_pdf(
   until it is done, so batches with `fonts` are printed one at a time.
 - Neanes runs outside Bazel's sandbox, because it needs the screen.
 
+## Releases
+
+Change `version` in `MODULE.bazel`, and push a tag with the same version, such as `v0.1.1`. A
+workflow then makes a release with a source archive, and with the `source.json` that the Bazel
+Central Registry needs for it.
+
 ## License
 
 [MIT](LICENSE). Neanes itself is downloaded, not included, and has the GPL.
