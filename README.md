@@ -15,7 +15,7 @@ It isn't in the [Bazel Central Registry](https://registry.bazel.build) yet. Put 
 `MODULE.bazel`, with the commit that you want:
 
 ```python
-bazel_dep(name = "rules_neanes", version = "0.1.0")
+bazel_dep(name = "rules_neanes", version = "0.1.1")
 git_override(
     module_name = "rules_neanes",
     commit = "...",
