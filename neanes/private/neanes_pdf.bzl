@@ -35,8 +35,8 @@ def _neanes_pdf_impl(ctx):
             progress_message = "Printing {} with Neanes".format(
                 srcs[0].short_path if len(srcs) == 1 else "{} scores, such as {},".format(len(srcs), srcs[0].short_path),
             ),
-            # Neanes is a program with windows, so it needs the screen and can't be in a sandbox.
-            execution_requirements = {"no-sandbox": "1", "no-remote-exec": "1"},
+            # Neanes is unpacked on this computer only.
+            execution_requirements = {"no-remote-exec": "1"},
         )
         pdfs.extend(outputs)
     return [DefaultInfo(files = depset(pdfs))]

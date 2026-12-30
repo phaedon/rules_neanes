@@ -50,7 +50,7 @@ neanes_pdf(
   runners have it.
 - **On a Mac,** Neanes opens for a moment while it prints. The `fonts` are lent to all programs
   until it is done, so batches with `fonts` are printed one at a time.
-- Neanes runs outside Bazel's sandbox, because it needs the screen.
+- Neanes runs in Bazel's sandbox, but never on another computer.
 
 ## Releases
 
